@@ -1,0 +1,441 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Для моей Тогжан ❤️</title>
+<style>
+:root {
+  --pink:#ed9bb8;
+  --gold:#e8c68a;
+  --dark:#170b19;
+  --glass:rgba(255,255,255,.075);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--dark);
+  color:#fff0f5;
+  font-family:Georgia,serif;
+  overflow-x:hidden;
+}
+body:before{
+  content:"";position:fixed;inset:0;z-index:-2;
+  background:
+  radial-gradient(ellipse at 15% 15%,#642943,transparent 45%),
+  radial-gradient(ellipse at 85% 75%,#34234c,transparent 45%),
+  linear-gradient(140deg,#170b19,#241022,#100c1d);
+  animation:bgMove 18s ease-in-out infinite alternate;
+}
+@keyframes bgMove{to{transform:scale(1.12)}}
+button{
+  border:1px solid #ffffff35;
+  border-radius:40px;
+  padding:14px 25px;
+  color:white;
+  background:linear-gradient(120deg,#a83e68,#d7799a);
+  font-size:15px;
+  cursor:pointer;
+  transition:.35s;
+  font-family:inherit;
+}
+button:hover{transform:translateY(-4px);box-shadow:0 8px 25px #e17a9a55}
+button:active{transform:scale(.97)}
+button:disabled{opacity:.6;cursor:default}
+input{
+  padding:13px;border-radius:12px;border:1px solid #ffffff35;
+  background:#ffffff12;color:white;width:100%;font-size:15px;
+}
+input::placeholder{color:#d7b8c6}
+#intro{
+  min-height:100vh;display:flex;align-items:center;justify-content:center;
+  text-align:center;padding:25px;
+}
+.intro-box{
+  max-width:650px;padding:55px 30px;border-radius:30px;
+  border:1px solid #ffffff30;background:var(--glass);
+  backdrop-filter:blur(14px);box-shadow:0 25px 90px #0006;
+  animation:appear 1.5s ease both;
+}
+@keyframes appear{
+  from{opacity:0;transform:translateY(35px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.eyebrow{color:var(--gold);letter-spacing:4px;font-size:12px;margin-bottom:22px}
+h1{font-size:clamp(45px,9vw,78px);font-weight:normal;margin-bottom:18px}
+h2{font-size:clamp(30px,6vw,48px);font-weight:normal;margin-bottom:22px}
+p{line-height:1.85}
+.intro-box p{color:#e8cbd7;margin-bottom:30px}
+#main{display:none;animation:appear 1s ease both}
+section{max-width:1050px;margin:auto;padding:95px 22px;text-align:center}
+.sub{color:var(--pink);letter-spacing:3px;font-size:12px;margin-bottom:17px}
+.desc{max-width:720px;margin:auto;color:#e6ced8;font-size:17px}
+.line{height:1px;width:75px;background:var(--gold);margin:28px auto}
+.reveal{opacity:0;transform:translateY(35px);transition:opacity 1s ease,transform 1s ease}
+.reveal.show{opacity:1;transform:translateY(0)}
+.card{
+  background:var(--glass);border:1px solid #ffffff25;
+  border-radius:23px;padding:27px;backdrop-filter:blur(10px);
+}
+
+/* ГАЛЕРЕЯ */
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:22px;
+  margin-top:40px;
+}
+.photo{padding:12px;overflow:hidden}
+.photo img{
+  width:100%;
+  height:320px;
+  object-fit:cover;
+  border-radius:15px;
+  display:block;
+}
+.photo p{color:#e9b9cb;padding-top:15px}
+.photo-placeholder{
+  height:320px;border-radius:15px;border:1px dashed #e7a2ba88;
+  display:flex;align-items:center;justify-content:center;
+  flex-direction:column;gap:12px;color:#e8b8ca;background:#ffffff08;
+}
+.photo-placeholder span{font-size:38px}
+
+.letter{
+  max-width:750px;margin:35px auto;padding:38px;
+  text-align:left;line-height:2;font-size:17px;color:#f0dce4
+}
+.wishes{display:grid;grid-template-columns:repeat(3,1fr);gap:17px;margin-top:35px}
+.wish{transition:.4s}
+.wish:hover{transform:translateY(-7px);background:#ffffff15}
+.wish .emoji{font-size:34px;margin-bottom:15px}
+.wish h3{font-weight:normal;color:var(--gold);margin-bottom:10px}
+.wish p{color:#dfc8d2;font-size:14px}
+.big-number{font-size:clamp(45px,10vw,75px);color:var(--gold);margin:20px}
+.counter-label{color:#e5bdcb}
+#counterStatus{color:#e4b7c9;margin-top:15px;font-size:13px}
+.quiz-question{font-size:20px;margin-bottom:20px}
+.quiz-options{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.quiz-options button{border-radius:15px;background:#ffffff12}
+#quizResult{color:var(--gold);margin-top:20px}
+.star-field{
+  position:relative;height:330px;margin:35px auto;
+  max-width:750px;border:1px solid #ffffff25;border-radius:22px;
+  background:radial-gradient(ellipse,#352044,#160d20);
+  overflow:hidden;
+}
+.star{
+  position:absolute;color:#f6d8a4;cursor:pointer;
+  font-size:23px;animation:twinkle 3s ease-in-out infinite alternate;
+  transition:transform .3s;
+}
+.star:hover{transform:scale(1.7)}
+@keyframes twinkle{from{opacity:.35}to{opacity:1}}
+#starMessage{min-height:45px;color:var(--gold);margin-top:20px}
+.jar{font-size:85px;margin:15px}
+#jarMessage{min-height:65px;color:#f1c4d4;margin:20px auto;max-width:600px}
+.secret-content{display:none;margin-top:25px;animation:appear .8s ease both}
+.secret-content.open{display:block}
+.secret-content .card{color:#f0d3df;line-height:2}
+.final{padding:100px 20px;text-align:center}
+.heart{font-size:40px;display:inline-block;animation:float 3s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px)}}
+.snow{
+  position:fixed;top:-20px;pointer-events:none;z-index:5;
+  color:white;opacity:.5;animation:fall linear infinite
+}
+@keyframes fall{to{transform:translateY(110vh) translateX(30px)}}
+footer{text-align:center;padding:30px;color:#b99cac;font-size:13px}
+@media(max-width:700px){
+ section{padding:70px 18px}
+ .gallery,.wishes{grid-template-columns:1fr}
+ .photo img,.photo-placeholder{height:280px}
+ .letter{padding:24px}
+ .quiz-options{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{
+  animation-duration:.01ms!important;
+  transition-duration:.01ms!important;
+  scroll-behavior:auto!important
+ }
+}
+</style>
+</head>
+<body>
+
+<div id="intro">
+ <div class="intro-box">
+  <div class="eyebrow">ОДИН ОСОБЕННЫЙ ПОДАРОК</div>
+  <h1>Жаным ❤️</h1>
+  <p>Тогжан, я приготовил для тебя кое-что особенное.<br>
+  Здесь собраны мои мысли, пожелания и маленькие сюрпризы.</p>
+  <button onclick="openGift()">Открыть подарок 🎁</button>
+ </div>
+</div>
+
+<div id="main">
+
+<section class="reveal">
+ <div class="sub">ЭТОТ САЙТ ДЛЯ ТЕБЯ</div>
+ <h2>С Новым годом, Тогжан!</h2>
+ <div class="line"></div>
+ <p class="desc">Пусть новый год станет для нас временем новых возможностей, больших побед, тёплых воспоминаний и исполнения самых заветных желаний.</p>
+</section>
+
+<section class="reveal">
+ <div class="sub">НАШИ ВОСПОМИНАНИЯ</div>
+ <h2>Наша маленькая галерея 📸</h2>
+ <p class="desc">Наши моменты, которые хочется сохранить навсегда.</p>
+ <div class="gallery">
+  <div class="card photo">
+   <img src="./photo1.jpg" alt="Наше фото 1">
+   <p>Наш особенный момент ❤️</p>
+  </div>
+  <div class="card photo">
+   <img src="./photo2.jpg" alt="Наше фото 2">
+   <p>Ещё одно воспоминание ✨</p>
+  </div>
+  <div class="card photo">
+   <img src="./photo3.jpg" alt="Наше фото 3">
+   <p>Момент, который хочется сохранить</p>
+  </div>
+  <div class="card photo">
+   <img src="./photo4.jpg" alt="Наше фото 4">
+   <p>И пусть таких моментов будет больше ❤️</p>
+  </div>
+ </div>
+</section>
+
+<section class="reveal">
+ <div class="sub">НАШЕ ВРЕМЯ</div>
+ <h2>Каждый день — маленькая история</h2>
+ <div class="card">
+  <div class="big-number" id="days">...</div>
+  <div class="counter-label">дней с выбранной даты ❤️</div>
+  <div id="counterStatus"></div>
+ </div>
+</section>
+
+<section class="reveal">
+ <div class="sub">НЕСКОЛЬКО СЛОВ</div>
+ <h2>Моё письмо тебе 💌</h2>
+ <div class="card letter">
+  Жаным, Тогжан, я люблю тебя безумно.
+  Хочу провести весь этот год с тобой, разделять радостные моменты,
+  поддерживать друг друга и вместе идти к нашим целям.
+  <br><br>
+  Я очень хочу, чтобы у нас обоих получилось поступить туда,
+  куда мы мечтаем. Пусть у тебя будет много поводов гордиться собой,
+  пусть мечты постепенно становятся реальностью.
+  <br><br>
+  Спасибо тебе за то, что ты есть в моей жизни.
+  Надеюсь, впереди нас ждёт ещё много прекрасных воспоминаний.
+  <br><br>
+  Ты очень дорога мне. ❤️
+ </div>
+</section>
+
+<section class="reveal">
+ <div class="sub">МОИ ПОЖЕЛАНИЯ</div>
+ <h2>Пусть этот год принесёт...</h2>
+ <div class="wishes">
+  <div class="card wish"><div class="emoji">🎓</div><h3>Успех</h3><p>Пусть у нас получится поступить туда, куда мы мечтаем.</p></div>
+  <div class="card wish"><div class="emoji">🌷</div><h3>Счастье</h3><p>Пусть каждый день приносит улыбки и хорошие новости.</p></div>
+  <div class="card wish"><div class="emoji">✨</div><h3>Мечты</h3><p>Пусть всё задуманное постепенно становится реальностью.</p></div>
+ </div>
+</section>
+
+<section class="reveal">
+ <div class="sub">МАЛЕНЬКАЯ ИГРА</div>
+ <h2>Насколько хорошо ты знаешь меня? 😊</h2>
+ <div class="card">
+  <div class="quiz-question" id="question">Что я больше всего хочу в новом году?</div>
+  <div class="quiz-options" id="options">
+   <button onclick="answer(0)">Путешествовать</button>
+   <button onclick="answer(1)">Добиться наших целей</button>
+   <button onclick="answer(2)">Купить машину</button>
+   <button onclick="answer(3)">Научиться готовить</button>
+  </div>
+  <div id="quizResult"></div>
+  <button id="nextQuestion" onclick="nextQuestion()" style="display:none;margin-top:20px">Следующий вопрос →</button>
+ </div>
+</section>
+
+<section class="reveal">
+ <div class="sub">ЗАГАДАЙ ЖЕЛАНИЕ</div>
+ <h2>Наше звёздное небо 🌌</h2>
+ <p class="desc">Нажимай на звёздочки. У каждой есть маленькое послание.</p>
+ <div class="star-field" id="starField"></div>
+ <div id="starMessage">Выбери любую звёздочку ✨</div>
+</section>
+
+<section class="reveal">
+ <div class="sub">ТЁПЛЫЕ СЛОВА</div>
+ <h2>Баночка желаний 🫙</h2>
+ <div class="card">
+  <div class="jar">🏺</div>
+  <p class="desc">Внутри спрятаны маленькие пожелания для тебя.</p>
+  <div id="jarMessage">Нажми на кнопку, чтобы достать одно желание.</div>
+  <button onclick="drawWish()">Достать пожелание ✨</button>
+ </div>
+</section>
+
+<section class="reveal">
+ <div class="sub">ЕЩЁ ОДИН СЮРПРИЗ</div>
+ <h2>У меня есть секрет...</h2>
+ <p class="desc">Я спрятал здесь кое-что. Нажми, чтобы узнать.</p>
+ <br>
+ <button onclick="openSecret()">Открыть секрет ❤️</button>
+ <div class="secret-content" id="secret">
+  <div class="card">
+   <h2>Знаешь, что самое главное?</h2>
+   <p>Мне не нужен идеальный год. Я хочу, чтобы в нём были искренние улыбки, взаимная поддержка, наши маленькие победы и много счастливых моментов. И я надеюсь, что мы будем создавать их вместе. ❤️</p>
+  </div>
+ </div>
+</section>
+
+<div class="final reveal">
+ <div class="heart">❤️</div>
+ <h2>Это только начало...</h2>
+ <p class="desc">Пусть впереди нас ждёт ещё много историй, которые мы будем вспоминать с улыбкой.</p>
+ <div class="line"></div>
+ <p style="color:var(--gold)">С любовью, для Тогжан ❤️</p>
+</div>
+
+<footer>Сделано с любовью · 2026</footer>
+</div>
+
+<script>
+const startDate = new Date(2026, 9, 18);
+
+function openGift(){
+ document.getElementById("intro").style.display="none";
+ document.getElementById("main").style.display="block";
+ document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+const observer = new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{
+  if(entry.isIntersecting){
+   entry.target.classList.add("show");
+   observer.unobserve(entry.target);
+  }
+ });
+},{threshold:.12});
+
+function updateCounter(){
+ const now=new Date();
+ const diff=now-startDate;
+ const el=document.getElementById("days");
+ const status=document.getElementById("counterStatus");
+ if(diff<0){
+  el.textContent="0";
+  status.textContent="До этой даты осталось "+Math.ceil(Math.abs(diff)/86400000)+" дней.";
+ }else{
+  el.textContent=Math.floor(diff/86400000);
+  status.textContent="И пусть впереди будет ещё много счастливых дней.";
+ }
+}
+updateCounter();
+
+const questions=[
+ {q:"Что я больше всего хочу в новом году?",a:["Путешествовать","Добиться наших целей","Купить машину","Научиться готовить"],correct:1},
+ {q:"Что я хочу пожелать тебе?",a:["Больше поводов улыбаться","Больше домашних заданий","Меньше выходных","Больше будильников"],correct:0},
+ {q:"Что для меня особенно важно?",a:["Поддерживать друг друга","Соревноваться во всём","Никогда не отдыхать","Всегда быть занятыми"],correct:0}
+];
+let qIndex=0;
+
+function answer(index){
+ const result=document.getElementById("quizResult");
+ const buttons=document.querySelectorAll("#options button");
+ buttons.forEach(b=>b.disabled=true);
+ if(index===questions[qIndex].correct){
+  result.textContent="Правильно! Ты угадала ❤️";
+ }else{
+  result.textContent="Не совсем! Но главное — ты здесь 😊";
+ }
+ document.getElementById("nextQuestion").style.display="inline-block";
+}
+
+function nextQuestion(){
+ qIndex++;
+ if(qIndex>=questions.length){
+  document.getElementById("question").textContent="Ты прошла нашу маленькую викторину! ❤️";
+  document.getElementById("options").innerHTML="";
+  document.getElementById("quizResult").textContent="Спасибо за игру!";
+  document.getElementById("nextQuestion").style.display="none";
+  return;
+ }
+ const q=questions[qIndex];
+ document.getElementById("question").textContent=q.q;
+ document.getElementById("options").innerHTML="";
+ q.a.forEach((a,i)=>{
+  const b=document.createElement("button");
+  b.textContent=a;
+  b.onclick=()=>answer(i);
+  document.getElementById("options").appendChild(b);
+ });
+ document.getElementById("quizResult").textContent="";
+ document.getElementById("nextQuestion").style.display="none";
+}
+
+const starMessages=[
+ "Ты заслуживаешь всего самого прекрасного ✨",
+ "Пусть все твои мечты найдут дорогу к тебе.",
+ "Я верю в тебя ❤️",
+ "Пусть этот год будет наполнен добром.",
+ "Не забывай, какая ты замечательная.",
+ "Впереди много красивых моментов 🌙",
+ "Пусть у тебя всё получится!"
+];
+
+const field=document.getElementById("starField");
+for(let i=0;i<17;i++){
+ const s=document.createElement("span");
+ s.className="star";
+ s.textContent="✦";
+ s.style.left=(5+Math.random()*88)+"%";
+ s.style.top=(8+Math.random()*80)+"%";
+ s.style.animationDelay=(Math.random()*3)+"s";
+ s.onclick=()=>{
+  document.getElementById("starMessage").textContent=
+  starMessages[Math.floor(Math.random()*starMessages.length)];
+ };
+ field.appendChild(s);
+}
+
+const wishes=[
+ "Пусть у тебя получится всё, к чему ты стремишься. 🎓",
+ "Пусть рядом будут люди, которые искренне тебя поддерживают.",
+ "Пусть каждый день приносит хотя бы одну причину улыбнуться.",
+ "Пусть этот год подарит нам много красивых воспоминаний.",
+ "Желаю тебе уверенности в себе и смелости мечтать.",
+ "Пусть все важные двери перед тобой откроются.",
+ "И помни: я верю в тебя. ❤️"
+];
+
+function drawWish(){
+ document.getElementById("jarMessage").textContent=
+ wishes[Math.floor(Math.random()*wishes.length)];
+}
+
+function openSecret(){
+ document.getElementById("secret").classList.toggle("open");
+}
+
+for(let i=0;i<9;i++){
+ const s=document.createElement("div");
+ s.className="snow";
+ s.textContent="❄";
+ s.style.left=Math.random()*100+"vw";
+ s.style.animationDuration=(14+Math.random()*16)+"s";
+ s.style.animationDelay=(-Math.random()*20)+"s";
+ s.style.fontSize=(9+Math.random()*9)+"px";
+ document.body.appendChild(s);
+}
+</script>
+</body>
+</html>
