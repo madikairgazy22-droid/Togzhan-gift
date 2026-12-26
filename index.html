@@ -6,436 +6,907 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Для моей Тогжан ❤️</title>
 <style>
-:root {
-  --pink:#ed9bb8;
-  --gold:#e8c68a;
-  --dark:#170b19;
-  --glass:rgba(255,255,255,.075);
+:root{
+ --bg:#09070d;--gold:#e8c98c;--pink:#e8a6bc;
+ --muted:#b9a9b7;--panel:#1b1420;
 }
-*{box-sizing:border-box;margin:0;padding:0}
+*{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
-  background:var(--dark);
-  color:#fff0f5;
-  font-family:Georgia,serif;
-  overflow-x:hidden;
+ margin:0;background:var(--bg);color:#fff4f0;
+ font-family:Georgia,'Times New Roman',serif;overflow-x:hidden;
 }
 body:before{
-  content:"";position:fixed;inset:0;z-index:-2;
-  background:
-  radial-gradient(ellipse at 15% 15%,#642943,transparent 45%),
-  radial-gradient(ellipse at 85% 75%,#34234c,transparent 45%),
-  linear-gradient(140deg,#170b19,#241022,#100c1d);
-  animation:bgMove 18s ease-in-out infinite alternate;
+ content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
+ background:radial-gradient(ellipse at 15% 15%,#47213a55,transparent 40%),
+ radial-gradient(ellipse at 85% 65%,#6b3b3b33,transparent 40%),
+ linear-gradient(145deg,#09070d,#160e19 55%,#09070d);
 }
-@keyframes bgMove{to{transform:scale(1.12)}}
-button{
-  border:1px solid #ffffff35;
-  border-radius:40px;
-  padding:14px 25px;
-  color:white;
-  background:linear-gradient(120deg,#a83e68,#d7799a);
-  font-size:15px;
-  cursor:pointer;
-  transition:.35s;
-  font-family:inherit;
-}
-button:hover{transform:translateY(-4px);box-shadow:0 8px 25px #e17a9a55}
-button:active{transform:scale(.97)}
-button:disabled{opacity:.6;cursor:default}
-input{
-  padding:13px;border-radius:12px;border:1px solid #ffffff35;
-  background:#ffffff12;color:white;width:100%;font-size:15px;
-}
-input::placeholder{color:#d7b8c6}
-#intro{
-  min-height:100vh;display:flex;align-items:center;justify-content:center;
-  text-align:center;padding:25px;
-}
-.intro-box{
-  max-width:650px;padding:55px 30px;border-radius:30px;
-  border:1px solid #ffffff30;background:var(--glass);
-  backdrop-filter:blur(14px);box-shadow:0 25px 90px #0006;
-  animation:appear 1.5s ease both;
-}
-@keyframes appear{
-  from{opacity:0;transform:translateY(35px)}
-  to{opacity:1;transform:translateY(0)}
-}
-.eyebrow{color:var(--gold);letter-spacing:4px;font-size:12px;margin-bottom:22px}
-h1{font-size:clamp(45px,9vw,78px);font-weight:normal;margin-bottom:18px}
-h2{font-size:clamp(30px,6vw,48px);font-weight:normal;margin-bottom:22px}
-p{line-height:1.85}
-.intro-box p{color:#e8cbd7;margin-bottom:30px}
-#main{display:none;animation:appear 1s ease both}
-section{max-width:1050px;margin:auto;padding:95px 22px;text-align:center}
-.sub{color:var(--pink);letter-spacing:3px;font-size:12px;margin-bottom:17px}
-.desc{max-width:720px;margin:auto;color:#e6ced8;font-size:17px}
-.line{height:1px;width:75px;background:var(--gold);margin:28px auto}
-.reveal{opacity:0;transform:translateY(35px);transition:opacity 1s ease,transform 1s ease}
-.reveal.show{opacity:1;transform:translateY(0)}
-.card{
-  background:var(--glass);border:1px solid #ffffff25;
-  border-radius:23px;padding:27px;backdrop-filter:blur(10px);
-}
-
-/* ГАЛЕРЕЯ */
-.gallery{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:22px;
-  margin-top:40px;
-}
-.photo{padding:12px;overflow:hidden}
-.photo img{
-  width:100%;
-  height:320px;
-  object-fit:cover;
-  border-radius:15px;
-  display:block;
-}
-.photo p{color:#e9b9cb;padding-top:15px}
-.photo-placeholder{
-  height:320px;border-radius:15px;border:1px dashed #e7a2ba88;
-  display:flex;align-items:center;justify-content:center;
-  flex-direction:column;gap:12px;color:#e8b8ca;background:#ffffff08;
-}
-.photo-placeholder span{font-size:38px}
-
-.letter{
-  max-width:750px;margin:35px auto;padding:38px;
-  text-align:left;line-height:2;font-size:17px;color:#f0dce4
-}
-.wishes{display:grid;grid-template-columns:repeat(3,1fr);gap:17px;margin-top:35px}
-.wish{transition:.4s}
-.wish:hover{transform:translateY(-7px);background:#ffffff15}
-.wish .emoji{font-size:34px;margin-bottom:15px}
-.wish h3{font-weight:normal;color:var(--gold);margin-bottom:10px}
-.wish p{color:#dfc8d2;font-size:14px}
-.big-number{font-size:clamp(45px,10vw,75px);color:var(--gold);margin:20px}
-.counter-label{color:#e5bdcb}
-#counterStatus{color:#e4b7c9;margin-top:15px;font-size:13px}
-.quiz-question{font-size:20px;margin-bottom:20px}
-.quiz-options{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.quiz-options button{border-radius:15px;background:#ffffff12}
-#quizResult{color:var(--gold);margin-top:20px}
-.star-field{
-  position:relative;height:330px;margin:35px auto;
-  max-width:750px;border:1px solid #ffffff25;border-radius:22px;
-  background:radial-gradient(ellipse,#352044,#160d20);
-  overflow:hidden;
-}
+button{font:inherit}
+#stars{position:fixed;inset:0;pointer-events:none;z-index:0}
 .star{
-  position:absolute;color:#f6d8a4;cursor:pointer;
-  font-size:23px;animation:twinkle 3s ease-in-out infinite alternate;
-  transition:transform .3s;
+ position:absolute;width:2px;height:2px;background:#fff2c9;
+ border-radius:50%;opacity:.5;animation:twinkle 3s infinite;
 }
-.star:hover{transform:scale(1.7)}
-@keyframes twinkle{from{opacity:.35}to{opacity:1}}
-#starMessage{min-height:45px;color:var(--gold);margin-top:20px}
-.jar{font-size:85px;margin:15px}
-#jarMessage{min-height:65px;color:#f1c4d4;margin:20px auto;max-width:600px}
-.secret-content{display:none;margin-top:25px;animation:appear .8s ease both}
-.secret-content.open{display:block}
-.secret-content .card{color:#f0d3df;line-height:2}
-.final{padding:100px 20px;text-align:center}
-.heart{font-size:40px;display:inline-block;animation:float 3s ease-in-out infinite}
-@keyframes float{50%{transform:translateY(-10px)}}
+@keyframes twinkle{
+ 0%,100%{opacity:.15;transform:scale(.7)}
+ 50%{opacity:.9;transform:scale(1.5)}
+}
 .snow{
-  position:fixed;top:-20px;pointer-events:none;z-index:5;
-  color:white;opacity:.5;animation:fall linear infinite
+ position:fixed;top:-15px;color:white;pointer-events:none;
+ z-index:20;animation:fall linear forwards;text-shadow:0 0 8px white;
 }
-@keyframes fall{to{transform:translateY(110vh) translateX(30px)}}
-footer{text-align:center;padding:30px;color:#b99cac;font-size:13px}
-@media(max-width:700px){
- section{padding:70px 18px}
- .gallery,.wishes{grid-template-columns:1fr}
- .photo img,.photo-placeholder{height:280px}
- .letter{padding:24px}
- .quiz-options{grid-template-columns:1fr}
+@keyframes fall{
+ to{transform:translateY(110vh) translateX(35px);opacity:.1}
+}
+#intro{
+ min-height:100vh;display:flex;align-items:center;
+ justify-content:center;text-align:center;padding:25px;
+ position:relative;z-index:2;
+}
+.intro-card{max-width:650px}
+.eyebrow,.section-label{
+ color:var(--gold);letter-spacing:4px;
+ text-transform:uppercase;font-size:11px;
+}
+h1{
+ font-size:clamp(42px,9vw,78px);font-weight:normal;
+ line-height:1.1;margin:25px 0;
+}
+.gold{color:var(--gold)}
+.intro-text{
+ color:#d6c6d2;line-height:1.9;font-size:17px;
+ margin:25px auto 35px;
+}
+.btn{
+ background:linear-gradient(135deg,#e8c98c,#b78b55);
+ color:#20131a;border:0;padding:15px 27px;
+ border-radius:30px;cursor:pointer;letter-spacing:1px;
+ transition:.25s;box-shadow:0 5px 25px #d7ad6840;
+}
+.btn:hover{transform:translateY(-3px)}
+#site{display:none;position:relative;z-index:1}
+header{
+ position:sticky;top:0;z-index:15;background:#0b0810e8;
+ backdrop-filter:blur(14px);border-bottom:1px solid #ffffff12;
+ padding:13px 16px;display:flex;justify-content:space-between;
+ align-items:center;gap:10px;
+}
+.logo{color:var(--gold);letter-spacing:2px;font-size:13px}
+nav{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+nav a{color:#d7c6d1;text-decoration:none;font-size:12px}
+nav a:hover{color:var(--gold)}
+.music-btn{
+ border:1px solid #d9b77b77;color:var(--gold);
+ background:#211722;padding:8px 12px;border-radius:20px;
+ cursor:pointer;font-size:12px;
+}
+section{max-width:1050px;margin:auto;padding:85px 22px;text-align:center}
+h2{font-size:clamp(30px,6vw,48px);font-weight:normal;margin:15px 0 18px}
+.subtitle{
+ color:var(--muted);max-width:650px;margin:0 auto 35px;line-height:1.8;
+}
+.divider{width:70px;height:1px;background:var(--gold);margin:25px auto}
+.panel{
+ background:linear-gradient(145deg,#211722,#120e18);
+ border:1px solid #d9b77b35;border-radius:18px;padding:30px;
+ box-shadow:0 15px 50px #0005;
+}
+.hero-message{
+ font-size:clamp(19px,3vw,25px);line-height:1.8;
+ color:#f0dce5;max-width:800px;margin:auto;
+}
+.counter{
+ font-size:clamp(50px,12vw,85px);color:var(--gold);margin:20px 0;
+}
+.counter-caption{color:var(--muted);letter-spacing:2px}
+.gallery{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+ gap:25px;align-items:center;
+}
+.polaroid{
+ background:#f5eee7;padding:11px 11px 35px;color:#35232c;
+ transform:rotate(-2deg);box-shadow:0 12px 30px #0008;transition:.3s;
+}
+.polaroid:nth-child(even){transform:rotate(2deg)}
+.polaroid:hover{transform:rotate(0) translateY(-8px)}
+.polaroid img{
+ width:100%;height:230px;object-fit:cover;display:block;background:#d9cbd1;
+}
+.polaroid p{margin:13px 0 0;font-size:16px}
+.story-box{max-width:700px;margin:auto}
+.story-text{min-height:100px;line-height:1.9;color:#eadce5;font-size:19px}
+.choices{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+.choice{
+ background:#241927;border:1px solid #d9b77b66;
+ border-radius:25px;padding:12px 18px;color:var(--gold);cursor:pointer;
+}
+.choice:hover{background:#3b2937}
+.reasons-grid{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;
+}
+.reason{
+ min-height:95px;display:flex;align-items:center;justify-content:center;
+ padding:15px;background:#1b1420;border:1px solid #d9b77b33;
+ border-radius:12px;color:#e9d9e2;line-height:1.5;font-size:14px;
+}
+.reason-number{color:var(--gold);display:block;font-size:12px;margin-bottom:6px}
+.constellation{
+ position:relative;max-width:650px;height:340px;margin:25px auto;
+ background:radial-gradient(ellipse,#30203a66,transparent 70%);
+ border:1px solid #d9b77b22;border-radius:20px;
+}
+.constellation button{
+ position:absolute;width:15px;height:15px;border:0;border-radius:50%;
+ background:#ffe6a8;box-shadow:0 0 10px 4px #f2d28b88;
+ cursor:pointer;animation:twinkle 2s infinite;
+}
+#starMessage{min-height:55px;color:var(--gold);line-height:1.7;margin-top:15px}
+.wish-display{
+ min-height:100px;display:flex;align-items:center;justify-content:center;
+ color:#f0dce5;font-size:20px;line-height:1.8;
+}
+.envelopes{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:15px;
+}
+.envelope{
+ background:linear-gradient(145deg,#302033,#19121e);
+ border:1px solid #d9b77b66;border-radius:15px;
+ min-height:150px;padding:20px 10px;color:var(--gold);
+ cursor:pointer;transition:.25s;
+}
+.envelope:hover{transform:translateY(-5px);border-color:var(--gold)}
+.envelope .icon{font-size:38px;display:block;margin-bottom:12px}
+.envelope small{color:#d5c1cf}
+#letterMessage{
+ margin-top:25px;min-height:110px;line-height:1.9;
+ color:#f0dce5;font-size:19px;
+}
+.final{
+ background:radial-gradient(ellipse,#51263e66,transparent 70%);
+ padding:100px 22px 120px;
+}
+.final p{
+ max-width:720px;margin:25px auto;font-size:20px;
+ line-height:2;color:#f1dfe8;
+}
+footer{padding:30px;text-align:center;color:#8e7e8b;font-size:12px}
+#fireworks{position:fixed;inset:0;pointer-events:none;z-index:30}
+@media(max-width:650px){
+ header{flex-wrap:wrap}nav{order:3;width:100%;gap:12px}
+ nav a{font-size:11px}section{padding:65px 17px}.panel{padding:22px}
+}
+
+/* ИДЕЯ 2 — МИР, В КОТОРОМ ЕСТЬ ТЫ */
+.world-stage{
+ position:relative;isolation:isolate;overflow:hidden;max-width:850px;min-height:370px;margin:0 auto;
+ display:flex;align-items:center;justify-content:center;padding:35px 22px;text-align:center;
+ border:1px solid #d9b77b44;border-radius:24px;
+ background:radial-gradient(ellipse at 50% 115%,#8d426866,transparent 48%),
+ radial-gradient(ellipse at 18% 20%,#56304c66,transparent 42%),linear-gradient(145deg,#100b17,#1d1021 55%,#09070d);
+ box-shadow:0 18px 65px #0007;
+}
+.world-stage:before,.world-stage:after{content:"";position:absolute;inset:-30%;z-index:-1;pointer-events:none;}
+.world-stage:before{background:radial-gradient(circle at 50% 50%,#e8a6bc18,transparent 35%);opacity:.5;transition:opacity 1.5s ease,transform 2s ease;}
+.world-stage.lit:before{opacity:1;transform:scale(1.35)}
+.world-stage:after{inset:0;background:linear-gradient(110deg,transparent 15%,#fff1 48%,transparent 75%);transform:translateX(-120%);}
+.world-stage.lit:after{animation:worldShimmer 2.4s .3s ease forwards}
+@keyframes worldShimmer{to{transform:translateX(120%)}}
+.world-lights{position:absolute;inset:0;pointer-events:none}
+.world-light{position:absolute;width:7px;height:7px;border-radius:50%;background:#ffe8b6;opacity:0;
+ box-shadow:0 0 8px 3px #f4d18a99,0 0 24px 8px #e9a8c255;transform:scale(.2)}
+.world-stage.lit .world-light{animation:lightUp .85s var(--delay) ease-out forwards}
+@keyframes lightUp{65%{opacity:1;transform:scale(1.8)}100%{opacity:.82;transform:scale(1)}}
+.world-content{position:relative;z-index:2;max-width:650px}
+.world-symbol{font-size:36px;color:#f5d99a;margin-bottom:12px;filter:drop-shadow(0 0 15px #f5d99a66)}
+.world-quote{font-size:clamp(25px,5vw,38px);line-height:1.35;color:#f4c5d5;margin:0 0 16px;font-weight:normal;}
+.world-description{font-size:17px;line-height:1.9;color:#eadce5;margin:0 auto 25px;max-width:590px}
+.world-hint{color:#c6aebb;font-size:13px;letter-spacing:1px;margin:0 0 22px}
+.world-stage.lit .world-symbol{animation:worldSymbolGlow 3s ease-in-out infinite alternate}
+@keyframes worldSymbolGlow{to{filter:drop-shadow(0 0 22px #f5d99acc);transform:scale(1.07)}}
+
+/* ИДЕЯ 3 — ОДИН ДЕНЬ, КОТОРЫЙ МЫ ЕЩЁ НЕ ПРОЖИЛИ */
+.future-film{max-width:850px;margin:0 auto;border:1px solid #d9b77b44;border-radius:24px;overflow:hidden;
+ background:linear-gradient(145deg,#201725,#100c16);box-shadow:0 18px 65px #0007;text-align:left}
+.future-film-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;border-bottom:1px solid #ffffff12;color:#cbb8c5;font-size:12px;letter-spacing:2px;text-transform:uppercase}
+.future-progress{display:flex;gap:6px;align-items:center}
+.future-dot{width:7px;height:7px;border-radius:50%;background:#6f5b6b;transition:.35s}
+.future-dot.active{background:#e8c98c;box-shadow:0 0 10px #e8c98c99}
+.future-frame{min-height:300px;display:flex;align-items:center;gap:26px;padding:clamp(24px,5vw,48px)}
+.future-icon{flex:0 0 104px;width:104px;height:104px;border-radius:50%;display:grid;place-items:center;font-size:43px;
+ background:radial-gradient(circle,#69445b,#251827 68%);border:1px solid #d9b77b66;box-shadow:0 0 45px #d98ca822}
+.future-copy{flex:1;min-width:0}
+.future-number{color:#e8c98c;font-size:11px;letter-spacing:3px;margin-bottom:12px}
+.future-title{color:#f2c3d4;font-size:clamp(25px,4vw,34px);font-weight:normal;line-height:1.3;margin:0 0 14px}
+.future-text{color:#e6d6df;font-size:16px;line-height:1.9;margin:0;min-height:92px}
+.future-film-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:17px 20px;border-top:1px solid #ffffff12}
+.future-note{color:#bdaab8;font-size:12px;line-height:1.5}
+.future-next{background:linear-gradient(135deg,#e8c98c,#b78b55);color:#20131a;border:0;border-radius:25px;padding:12px 20px;cursor:pointer;transition:.25s;white-space:nowrap}
+.future-next:hover{transform:translateY(-2px);box-shadow:0 7px 22px #d7ad6840}
+.future-frame.changing .future-icon,.future-frame.changing .future-copy{animation:futureFrameIn .55s ease both}
+@keyframes futureFrameIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:620px){
+ .world-stage{min-height:390px;padding:30px 18px}.world-description{font-size:15px}
+ .future-frame{flex-direction:column;text-align:center;gap:18px;min-height:390px;padding:28px 20px}
+ .future-icon{width:86px;height:86px;flex-basis:86px;font-size:36px}
+ .future-text{min-height:0;font-size:15px}.future-film-bottom{align-items:flex-start;flex-direction:column}
+ .future-next{width:100%}.future-film-top{font-size:10px;letter-spacing:1px}
+}
+
+/* ФИНАЛЬНАЯ КИНОСЦЕНА */
+.final-scene{
+ position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;
+ padding:28px 18px;overflow-y:auto;opacity:0;visibility:hidden;pointer-events:none;
+ background:#080509 url("final-scene.png") center center/cover no-repeat;
+ transition:opacity 1s ease,visibility 1s ease;
+}
+.final-scene::before{
+ content:"";position:fixed;inset:0;background:linear-gradient(180deg,rgba(5,3,7,.64),rgba(8,4,9,.35) 45%,rgba(5,3,7,.74));
+}
+.final-scene.show{opacity:1;visibility:visible;pointer-events:auto}
+.final-close{
+ position:fixed;top:22px;right:24px;z-index:3;color:#f5dce6;background:#100a12c9;
+ border:1px solid #d99ab477;border-radius:30px;padding:10px 18px;cursor:pointer;
+ font-size:14px;backdrop-filter:blur(10px);transition:.25s;
+}
+.final-close:hover{background:#3b2033;transform:translateY(-2px)}
+.final-card{
+ position:relative;z-index:2;width:min(850px,100%);margin:40px auto;
+ padding:clamp(28px,5vw,58px) clamp(20px,5vw,58px);text-align:center;
+ background:rgba(8,5,11,.88);border:1px solid #e5a7bf66;border-radius:26px;
+ box-shadow:0 24px 90px #000b,0 0 45px #d77b9b20;backdrop-filter:blur(12px);
+}
+.final-kicker{color:#e8c98c;letter-spacing:4px;text-transform:uppercase;font-size:10px;margin-bottom:20px;opacity:0;transform:translateY(12px)}
+.final-title{
+ color:#f4b2ca;font-size:clamp(36px,7vw,64px);font-weight:normal;line-height:1.12;
+ margin:0 0 25px;text-shadow:0 0 24px #d979a966;opacity:0;transform:translateY(18px);
+}
+.final-divider{width:75px;height:1px;background:#e8c98c;margin:0 auto 26px;opacity:0}
+.final-line{
+ color:#f3e2e9;font-size:clamp(15px,2vw,19px);line-height:1.85;margin:13px auto;
+ max-width:720px;opacity:0;transform:translateY(14px);
+}
+.final-signature{
+ color:#f4b2ca;font-size:clamp(23px,4vw,36px);font-style:italic;line-height:1.55;
+ margin:30px auto 24px;opacity:0;transform:translateY(16px);text-shadow:0 0 22px #d979a966;
+}
+.final-heart-button{
+ margin-top:10px;border:1px solid #e9a8c2;background:#25131f;color:#f8dce7;
+ border-radius:30px;padding:13px 24px;cursor:pointer;font-size:15px;letter-spacing:.3px;
+ box-shadow:0 0 24px #d979a933;transition:.25s;opacity:0;transform:translateY(12px);
+}
+.final-heart-button:hover{background:#48243a;transform:translateY(-2px)}
+.final-footnote{position:relative;z-index:2;color:#f2dbe5aa;font-size:11px;letter-spacing:2px;text-align:center;margin:0 0 10px;opacity:0}
+.final-scene.show .final-kicker{animation:finalAppear .9s .2s forwards}
+.final-scene.show .final-title{animation:finalAppear 1.1s .55s forwards}
+.final-scene.show .final-divider{animation:finalFade 1s 1.15s forwards}
+.final-scene.show .final-line:nth-of-type(1){animation:finalAppear 1s 1.35s forwards}
+.final-scene.show .final-line:nth-of-type(2){animation:finalAppear 1s 1.85s forwards}
+.final-scene.show .final-line:nth-of-type(3){animation:finalAppear 1s 2.35s forwards}
+.final-scene.show .final-line:nth-of-type(4){animation:finalAppear 1s 2.85s forwards}
+.final-scene.show .final-signature{animation:finalAppear 1.2s 3.45s forwards}
+.final-scene.show .final-heart-button{animation:finalAppear 1s 4.2s forwards}
+.final-scene.show .final-footnote{animation:finalFade 1.2s 4.8s forwards}
+@keyframes finalAppear{to{opacity:1;transform:translateY(0)}}
+@keyframes finalFade{to{opacity:1}}
+.final-petal{
+ position:absolute;z-index:1;top:-35px;left:var(--left);font-size:var(--size);opacity:0;
+ color:#d94b78;text-shadow:0 0 12px #e26b91;pointer-events:none;
+ animation:petalFall var(--duration) linear var(--delay) infinite;
+}
+@keyframes petalFall{0%{transform:translate3d(0,-5vh,0) rotate(0deg);opacity:0}12%{opacity:.75}88%{opacity:.55}100%{transform:translate3d(var(--drift),110vh,0) rotate(440deg);opacity:0}}
+body.final-open{overflow:hidden}
+@media(max-width:650px){
+ .final-scene{padding:18px 12px;align-items:flex-start}
+ .final-card{margin:58px auto 25px;padding:28px 19px;border-radius:20px}
+ .final-close{top:12px;right:12px;padding:9px 14px}
+ .final-line{line-height:1.7}
 }
 @media(prefers-reduced-motion:reduce){
- *,*::before,*::after{
-  animation-duration:.01ms!important;
-  transition-duration:.01ms!important;
-  scroll-behavior:auto!important
- }
+ .final-scene,.final-kicker,.final-title,.final-divider,.final-line,.final-signature,.final-heart-button,.final-footnote{animation:none!important;transition:none!important;opacity:1!important;transform:none!important}
+ .final-petal{display:none}
 }
+
 </style>
 </head>
 <body>
 
+<div id="stars"></div>
+<canvas id="fireworks"></canvas>
+
 <div id="intro">
- <div class="intro-box">
-  <div class="eyebrow">ОДИН ОСОБЕННЫЙ ПОДАРОК</div>
-  <h1>Жаным ❤️</h1>
-  <p>Тогжан, я приготовил для тебя кое-что особенное.<br>
-  Здесь собраны мои мысли, пожелания и маленькие сюрпризы.</p>
-  <button onclick="openGift()">Открыть подарок 🎁</button>
+ <div class="intro-card">
+  <div class="eyebrow">A little surprise for you</div>
+  <h1>Для моей<br><span class="gold">Тогжан</span> ♡</h1>
+  <div class="divider"></div>
+  <p class="intro-text">
+   Я приготовил для тебя кое-что особенное.<br>
+   Здесь собраны мои мысли, наши моменты<br>
+   и слова, которые я хочу тебе сказать.
+  </p>
+  <button class="btn" onclick="openGift()">Открыть подарок ♡</button>
  </div>
 </div>
 
-<div id="main">
+<div id="site">
+<header>
+ <div class="logo">TOGZHAN ♡</div>
+ <nav>
+  <a href="#about">Начало</a>
+  <a href="#counter">Счётчик</a>
+  <a href="#gallery">Фото</a>
+  <a href="#evening">Вечер</a>
+  <a href="#world">Мой мир</a>
+  <a href="#futureDay">Будущий день</a>
+  <a href="#reasons">100 причин</a>
+  <a href="#starsSection">Созвездие</a>
+  <a href="#wishes">Пожелания</a>
+  <a href="#letters">Письма</a>
+ </nav>
+ <button class="music-btn" id="musicButton" onclick="toggleMusic()">♫ Музыка: выкл.</button>
+</header>
 
-<section class="reveal">
- <div class="sub">ЭТОТ САЙТ ДЛЯ ТЕБЯ</div>
- <h2>С Новым годом, Тогжан!</h2>
- <div class="line"></div>
- <p class="desc">Пусть новый год станет для нас временем новых возможностей, больших побед, тёплых воспоминаний и исполнения самых заветных желаний.</p>
+<!-- Фоновая музыка. Видимого аудиоплеера нет. Файл music.mp3 должен лежать рядом с index.html. -->
+<audio id="music" src="./music.mp3" loop preload="auto"></audio>
+
+<section id="about">
+ <div class="section-label">A story about us</div>
+ <h2>Для самого дорогого человека</h2>
+ <div class="divider"></div>
+ <p class="hero-message">
+  Жаным, Тогжан, я хочу, чтобы этот сайт напоминал тебе,
+  насколько ты важна для меня. Я не обещаю, что каждый день
+  будет идеальным, но я хочу стараться, поддерживать тебя,
+  радоваться твоим успехам и создавать с тобой счастливые воспоминания.
+ </p>
 </section>
 
-<section class="reveal">
- <div class="sub">НАШИ ВОСПОМИНАНИЯ</div>
- <h2>Наша маленькая галерея 📸</h2>
- <p class="desc">Наши моменты, которые хочется сохранить навсегда.</p>
+<section id="counter">
+ <div class="section-label">Every moment matters</div>
+ <h2>Сколько мы вместе</h2>
+ <p class="subtitle">Каждый день нашей истории — особенный.</p>
+ <div class="panel">
+  <div class="counter" id="days">0</div>
+  <div class="counter-caption">ДНЕЙ НАШЕЙ ИСТОРИИ</div>
+  <div class="divider"></div>
+  <p style="color:var(--muted);line-height:1.8">
+   И пусть впереди нас ждёт ещё много счастливых дней,
+   тёплых разговоров и общих мечтаний.
+  </p>
+ </div>
+</section>
+
+<section id="gallery">
+ <div class="section-label">Our little memories</div>
+ <h2>Моменты, которые хочется сохранить</h2>
+ <p class="subtitle">Некоторые моменты хочется переживать снова и снова.</p>
  <div class="gallery">
-  <div class="card photo">
-   <img src="./photo1.jpg" alt="Наше фото 1">
-   <p>Наш особенный момент ❤️</p>
+  <div class="polaroid"><img src="photo1.jpg" alt="Наше фото"><p>Наш момент ♡</p></div>
+  <div class="polaroid"><img src="photo2.jpg" alt="Наше фото"><p>Тёплое воспоминание</p></div>
+  <div class="polaroid"><img src="photo3.jpg" alt="Наше фото"><p>Ты и я</p></div>
+  <div class="polaroid"><img src="photo4.jpg" alt="Наше фото"><p>Ещё одна история ♡</p></div>
+ </div>
+</section>
+
+<section id="evening">
+ <div class="section-label">Just imagine</div>
+ <h2>Наш идеальный вечер 🌙</h2>
+ <p class="subtitle">Давай представим один вечер, в котором есть только уют, разговоры и мы.</p>
+ <div class="panel story-box">
+  <div class="story-text" id="storyText">
+   Представь: вечер, красивые огни вокруг, а мы наконец-то можем никуда не спешить. Где начнётся наш вечер?
   </div>
-  <div class="card photo">
-   <img src="./photo2.jpg" alt="Наше фото 2">
-   <p>Ещё одно воспоминание ✨</p>
-  </div>
-  <div class="card photo">
-   <img src="./photo3.jpg" alt="Наше фото 3">
-   <p>Момент, который хочется сохранить</p>
-  </div>
-  <div class="card photo">
-   <img src="./photo4.jpg" alt="Наше фото 4">
-   <p>И пусть таких моментов будет больше ❤️</p>
+  <div class="choices" id="storyChoices">
+   <button class="choice" onclick="storyStep(1)">В уютном кафе ☕</button>
+   <button class="choice" onclick="storyStep(2)">На прогулке под звёздами ✨</button>
+   <button class="choice" onclick="storyStep(3)">Дома за фильмом 🎬</button>
   </div>
  </div>
 </section>
 
-<section class="reveal">
- <div class="sub">НАШЕ ВРЕМЯ</div>
- <h2>Каждый день — маленькая история</h2>
- <div class="card">
-  <div class="big-number" id="days">...</div>
-  <div class="counter-label">дней с выбранной даты ❤️</div>
-  <div id="counterStatus"></div>
+<section id="world">
+ <div class="section-label">A world with you in it</div>
+ <h2>Мир, в котором есть ты ✨</h2>
+ <p class="subtitle">Нажми на кнопку — и зажги маленькие огни. Каждый из них напоминает о чём-то хорошем, что приносит в мою жизнь наше общение.</p>
+ <div class="world-stage" id="worldStage">
+  <div class="world-lights" aria-hidden="true">
+   <i class="world-light" style="left:12%;top:22%;--delay:.1s"></i>
+   <i class="world-light" style="left:25%;top:72%;--delay:.45s"></i>
+   <i class="world-light" style="left:38%;top:16%;--delay:.7s"></i>
+   <i class="world-light" style="left:53%;top:83%;--delay:.25s"></i>
+   <i class="world-light" style="left:68%;top:23%;--delay:.85s"></i>
+   <i class="world-light" style="left:84%;top:65%;--delay:.55s"></i>
+   <i class="world-light" style="left:91%;top:18%;--delay:1s"></i>
+   <i class="world-light" style="left:8%;top:83%;--delay:.95s"></i>
+   <i class="world-light" style="left:74%;top:88%;--delay:.35s"></i>
+   <i class="world-light" style="left:44%;top:43%;--delay:.65s"></i>
+  </div>
+  <div class="world-content">
+   <div class="world-symbol" id="worldSymbol">✧</div>
+   <h3 class="world-quote" id="worldQuote">Иногда один человек делает мир немного светлее.</h3>
+   <p class="world-description" id="worldDescription">Для меня таким человеком стала ты, Тогжан. Не потому, что всё вокруг стало идеальным, а потому, что в обычных днях появилось больше тёплых моментов.</p>
+   <p class="world-hint" id="worldHint">Здесь пока горит только один маленький огонёк…</p>
+   <button class="btn" id="worldButton" type="button" onclick="revealWorld()">Зажечь мой мир ♡</button>
+  </div>
  </div>
 </section>
 
-<section class="reveal">
- <div class="sub">НЕСКОЛЬКО СЛОВ</div>
- <h2>Моё письмо тебе 💌</h2>
- <div class="card letter">
-  Жаным, Тогжан, я люблю тебя безумно.
-  Хочу провести весь этот год с тобой, разделять радостные моменты,
-  поддерживать друг друга и вместе идти к нашим целям.
-  <br><br>
-  Я очень хочу, чтобы у нас обоих получилось поступить туда,
-  куда мы мечтаем. Пусть у тебя будет много поводов гордиться собой,
-  пусть мечты постепенно становятся реальностью.
-  <br><br>
+<section id="futureDay">
+ <div class="section-label">A day we haven't lived yet</div>
+ <h2>Один день, который мы ещё не прожили 🌙</h2>
+ <p class="subtitle">Это не предсказание и не обещание. Просто маленькая мечта о хорошем дне, который однажды может стать нашим воспоминанием.</p>
+ <div class="future-film" aria-live="polite">
+  <div class="future-film-top">
+   <span id="futureCounter">КАДР 1 ИЗ 5</span>
+   <div class="future-progress" id="futureProgress" aria-hidden="true">
+    <i class="future-dot active"></i><i class="future-dot"></i><i class="future-dot"></i><i class="future-dot"></i><i class="future-dot"></i>
+   </div>
+  </div>
+  <div class="future-frame" id="futureFrame">
+   <div class="future-icon" id="futureIcon">🌅</div>
+   <div class="future-copy">
+    <div class="future-number">НАШ БУДУЩИЙ ДЕНЬ</div>
+    <h3 class="future-title" id="futureTitle">Обычное доброе утро</h3>
+    <p class="future-text" id="futureText">Представь: начинается новый день. Никуда не нужно спешить, впереди много планов, а мы желаем друг другу удачи и напоминаем: «У нас всё получится».</p>
+   </div>
+  </div>
+  <div class="future-film-bottom">
+   <span class="future-note" id="futureNote">Иногда счастье начинается с простых вещей.</span>
+   <button class="future-next" id="futureNext" type="button" onclick="nextFutureScene()">Следующий кадр →</button>
+  </div>
+ </div>
+</section>
+
+<section id="reasons">
+ <div class="section-label">A hundred little things</div>
+ <h2>100 причин, почему ты особенная</h2>
+ <p class="subtitle">Каждая карточка — маленькое напоминание о том, как много ты значишь.</p>
+ <div class="reasons-grid" id="reasonsGrid"></div>
+</section>
+
+<section id="starsSection">
+ <div class="section-label">Written in the stars</div>
+ <h2>Наше созвездие ✨</h2>
+ <p class="subtitle">Нажимай на звёзды — у каждой спрятано маленькое послание.</p>
+ <div class="constellation">
+  <button style="left:15%;top:25%" onclick="showStar(0)"></button>
+  <button style="left:34%;top:16%" onclick="showStar(1)"></button>
+  <button style="left:48%;top:43%" onclick="showStar(2)"></button>
+  <button style="left:70%;top:20%" onclick="showStar(3)"></button>
+  <button style="left:82%;top:58%" onclick="showStar(4)"></button>
+  <button style="left:28%;top:70%" onclick="showStar(5)"></button>
+  <button style="left:58%;top:80%" onclick="showStar(6)"></button>
+  <button style="left:10%;top:83%" onclick="showStar(7)"></button>
+ </div>
+ <div id="starMessage">Выбери одну из звёздочек ♡</div>
+</section>
+
+<section id="wishes">
+ <div class="section-label">For your heart</div>
+ <h2>Пожелания для тебя 💌</h2>
+ <p class="subtitle">Нажми на кнопку, и появится одно из моих пожеланий.</p>
+ <div class="panel">
+  <div class="wish-display" id="wishDisplay">Пусть каждый твой день приносит что-то хорошее...</div>
+  <button class="btn" onclick="nextWish()">Следующее пожелание ♡</button>
+ </div>
+</section>
+
+<section id="letters">
+ <div class="section-label">Open my heart</div>
+ <h2>Открой моё сердце 💌</h2>
+ <p class="subtitle">В каждом конверте спрятаны слова, которые я хочу тебе сказать.</p>
+ <div class="envelopes">
+  <button class="envelope" onclick="openLetter(0)"><span class="icon">💌</span>Первый конверт<small>О том, что я ценю</small></button>
+  <button class="envelope" onclick="openLetter(1)"><span class="icon">💌</span>Второй конверт<small>За что благодарен</small></button>
+  <button class="envelope" onclick="openLetter(2)"><span class="icon">💌</span>Третий конверт<small>О наших мечтах</small></button>
+  <button class="envelope" onclick="openLetter(3)"><span class="icon">💌</span>Четвёртый конверт<small>Моё обещание</small></button>
+  <button class="envelope" onclick="openLetter(4)"><span class="icon">💌</span>Последний конверт<small>Самые важные слова</small></button>
+ </div>
+ <div class="panel" id="letterMessage">Выбери конверт, чтобы прочитать моё послание. ♡</div>
+</section>
+
+<section class="final" id="final">
+ <div class="section-label">To be continued...</div>
+ <h2>Это только начало нашей истории</h2>
+ <div class="divider"></div>
+ <p>
+  Тогжан, я хочу пожелать тебе огромного счастья.
+  Пусть у тебя получится поступить туда, куда ты мечтаешь,
+  пусть рядом будут хорошие люди, а каждый новый день
+  приносит уверенность в себе и поводы гордиться собой.
+ </p>
+ <p>
+  Я хочу, чтобы мы поддерживали друг друга,
+  вместе радовались маленьким победам и не переставали
+  мечтать о большом. Пусть этот год станет для нас
+  временем прекрасных воспоминаний.
+ </p>
+ <p>
   Спасибо тебе за то, что ты есть в моей жизни.
-  Надеюсь, впереди нас ждёт ещё много прекрасных воспоминаний.
-  <br><br>
-  Ты очень дорога мне. ❤️
+  Я очень дорожу тобой. ❤️
+ </p>
+ <button class="btn" onclick="openFinalScene()">Открыть самый важный момент ♡</button>
+</section>
+
+<div class="final-scene" id="finalScene" aria-hidden="true">
+ <button class="final-close" type="button" onclick="closeFinalScene()">Закрыть ×</button>
+ <div class="final-card">
+  <div class="final-kicker">ОДНА МАЛЕНЬКАЯ МЫСЛЬ, КОТОРУЮ Я ХОЧУ ОСТАВИТЬ ТЕБЕ</div>
+  <h2 class="final-title">Жаным, Тогжан ♡</h2>
+  <div class="final-divider"></div>
+  <p class="final-line">Я не знаю, каким будет наше будущее, но знаю, что хочу стараться делать его счастливым вместе с тобой.</p>
+  <p class="final-line">Ты делаешь мои дни теплее, а самые обычные моменты — особенными. И я очень ценю то хорошее, что уже есть между нами.</p>
+  <p class="final-line">Я хочу радоваться твоим успехам, поддерживать тебя в непростые дни и видеть, как сбываются мечты, к которым ты идёшь.</p>
+  <p class="final-line">Я не обещаю, что всё всегда будет идеально. Но обещаю относиться к тебе с заботой, уважением и искренностью.</p>
+  <div class="final-signature">Я люблю тебя.<br>Сегодня. Завтра. И каждый новый день. ♡</div>
+  <button class="final-heart-button" type="button" onclick="closeFinalScene()">Ты — моё счастье ♡</button>
  </div>
-</section>
-
-<section class="reveal">
- <div class="sub">МОИ ПОЖЕЛАНИЯ</div>
- <h2>Пусть этот год принесёт...</h2>
- <div class="wishes">
-  <div class="card wish"><div class="emoji">🎓</div><h3>Успех</h3><p>Пусть у нас получится поступить туда, куда мы мечтаем.</p></div>
-  <div class="card wish"><div class="emoji">🌷</div><h3>Счастье</h3><p>Пусть каждый день приносит улыбки и хорошие новости.</p></div>
-  <div class="card wish"><div class="emoji">✨</div><h3>Мечты</h3><p>Пусть всё задуманное постепенно становится реальностью.</p></div>
- </div>
-</section>
-
-<section class="reveal">
- <div class="sub">МАЛЕНЬКАЯ ИГРА</div>
- <h2>Насколько хорошо ты знаешь меня? 😊</h2>
- <div class="card">
-  <div class="quiz-question" id="question">Что я больше всего хочу в новом году?</div>
-  <div class="quiz-options" id="options">
-   <button onclick="answer(0)">Путешествовать</button>
-   <button onclick="answer(1)">Добиться наших целей</button>
-   <button onclick="answer(2)">Купить машину</button>
-   <button onclick="answer(3)">Научиться готовить</button>
-  </div>
-  <div id="quizResult"></div>
-  <button id="nextQuestion" onclick="nextQuestion()" style="display:none;margin-top:20px">Следующий вопрос →</button>
- </div>
-</section>
-
-<section class="reveal">
- <div class="sub">ЗАГАДАЙ ЖЕЛАНИЕ</div>
- <h2>Наше звёздное небо 🌌</h2>
- <p class="desc">Нажимай на звёздочки. У каждой есть маленькое послание.</p>
- <div class="star-field" id="starField"></div>
- <div id="starMessage">Выбери любую звёздочку ✨</div>
-</section>
-
-<section class="reveal">
- <div class="sub">ТЁПЛЫЕ СЛОВА</div>
- <h2>Баночка желаний 🫙</h2>
- <div class="card">
-  <div class="jar">🏺</div>
-  <p class="desc">Внутри спрятаны маленькие пожелания для тебя.</p>
-  <div id="jarMessage">Нажми на кнопку, чтобы достать одно желание.</div>
-  <button onclick="drawWish()">Достать пожелание ✨</button>
- </div>
-</section>
-
-<section class="reveal">
- <div class="sub">ЕЩЁ ОДИН СЮРПРИЗ</div>
- <h2>У меня есть секрет...</h2>
- <p class="desc">Я спрятал здесь кое-что. Нажми, чтобы узнать.</p>
- <br>
- <button onclick="openSecret()">Открыть секрет ❤️</button>
- <div class="secret-content" id="secret">
-  <div class="card">
-   <h2>Знаешь, что самое главное?</h2>
-   <p>Мне не нужен идеальный год. Я хочу, чтобы в нём были искренние улыбки, взаимная поддержка, наши маленькие победы и много счастливых моментов. И я надеюсь, что мы будем создавать их вместе. ❤️</p>
-  </div>
- </div>
-</section>
-
-<div class="final reveal">
- <div class="heart">❤️</div>
- <h2>Это только начало...</h2>
- <p class="desc">Пусть впереди нас ждёт ещё много историй, которые мы будем вспоминать с улыбкой.</p>
- <div class="line"></div>
- <p style="color:var(--gold)">С любовью, для Тогжан ❤️</p>
+ <div class="final-footnote">ЭТА ИСТОРИЯ ПРОДОЛЖАЕТСЯ…</div>
 </div>
 
-<footer>Сделано с любовью · 2026</footer>
+<footer>Сделано с теплом · Для Тогжан ♡</footer>
 </div>
 
 <script>
-const startDate = new Date(2026, 9, 18);
-
-function openGift(){
- document.getElementById("intro").style.display="none";
- document.getElementById("main").style.display="block";
- document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
- window.scrollTo({top:0,behavior:"smooth"});
+/* ЗВЁЗДНОЕ НЕБО */
+const stars=document.getElementById("stars");
+for(let i=0;i<90;i++){
+ const s=document.createElement("i");
+ s.className="star";
+ s.style.left=Math.random()*100+"%";
+ s.style.top=Math.random()*100+"%";
+ s.style.animationDelay=Math.random()*4+"s";
+ s.style.animationDuration=(2+Math.random()*3)+"s";
+ stars.appendChild(s);
 }
 
-const observer = new IntersectionObserver(entries=>{
- entries.forEach(entry=>{
-  if(entry.isIntersecting){
-   entry.target.classList.add("show");
-   observer.unobserve(entry.target);
-  }
- });
-},{threshold:.12});
+/* СНЕГ: НЕ БОЛЕЕ 20 СНЕЖИНОК */
+let snowCount=0;
+function makeSnow(){
+ if(snowCount>=20)return;
+ snowCount++;
+ const s=document.createElement("div");
+ s.className="snow";s.textContent="❄";
+ s.style.left=Math.random()*100+"vw";
+ s.style.fontSize=(8+Math.random()*8)+"px";
+ const duration=8+Math.random()*7;
+ s.style.animationDuration=duration+"s";
+ document.body.appendChild(s);
+ setTimeout(()=>{s.remove();snowCount--},duration*1000);
+}
+setInterval(makeSnow,650);
 
+/* МУЗЫКА */
+const music = document.getElementById("music");
+const musicButton = document.getElementById("musicButton");
+music.volume = 0.35;
+
+function updateMusicButton() {
+    musicButton.textContent = music.paused ? "♫ Музыка: выкл." : "♫ Музыка: вкл.";
+}
+
+function startMusic() {
+    // Эта функция вызывается нажатием пользователя на «Открыть подарок»
+    // или на кнопку музыки, поэтому браузер разрешает запуск аудио.
+    const playback = music.play();
+
+    if (playback && typeof playback.then === "function") {
+        playback.then(updateMusicButton).catch((error) => {
+            console.warn("Автозапуск музыки не удался:", error);
+            musicButton.textContent = "♫ Нажми для музыки";
+        });
+    }
+}
+
+function toggleMusic() {
+    if (music.paused) {
+        startMusic();
+    } else {
+        music.pause();
+        updateMusicButton();
+    }
+}
+
+function openGift() {
+    document.getElementById("intro").style.display = "none";
+    document.getElementById("site").style.display = "block";
+
+    // Музыка стартует сразу после нажатия на «Открыть подарок».
+    startMusic();
+    window.scrollTo(0, 0);
+}
+
+music.addEventListener("play", updateMusicButton);
+music.addEventListener("pause", updateMusicButton);
+music.addEventListener("error", () => {
+    console.error("Ошибка загрузки music.mp3. Проверь, что файл лежит рядом с index.html и называется точно music.mp3.");
+    musicButton.textContent = "♫ Файл не найден";
+});
+
+/* СЧЁТЧИК С 18 ОКТЯБРЯ 2026 */
 function updateCounter(){
- const now=new Date();
- const diff=now-startDate;
- const el=document.getElementById("days");
- const status=document.getElementById("counterStatus");
- if(diff<0){
-  el.textContent="0";
-  status.textContent="До этой даты осталось "+Math.ceil(Math.abs(diff)/86400000)+" дней.";
- }else{
-  el.textContent=Math.floor(diff/86400000);
-  status.textContent="И пусть впереди будет ещё много счастливых дней.";
- }
+ const start=new Date(2026,9,18);
+ const today=new Date();
+ const days=Math.floor((today-start)/86400000);
+ document.getElementById("days").textContent=Math.max(0,days);
 }
 updateCounter();
+setInterval(updateCounter,60000);
 
-const questions=[
- {q:"Что я больше всего хочу в новом году?",a:["Путешествовать","Добиться наших целей","Купить машину","Научиться готовить"],correct:1},
- {q:"Что я хочу пожелать тебе?",a:["Больше поводов улыбаться","Больше домашних заданий","Меньше выходных","Больше будильников"],correct:0},
- {q:"Что для меня особенно важно?",a:["Поддерживать друг друга","Соревноваться во всём","Никогда не отдыхать","Всегда быть занятыми"],correct:0}
-];
-let qIndex=0;
-
-function answer(index){
- const result=document.getElementById("quizResult");
- const buttons=document.querySelectorAll("#options button");
- buttons.forEach(b=>b.disabled=true);
- if(index===questions[qIndex].correct){
-  result.textContent="Правильно! Ты угадала ❤️";
- }else{
-  result.textContent="Не совсем! Но главное — ты здесь 😊";
- }
- document.getElementById("nextQuestion").style.display="inline-block";
-}
-
-function nextQuestion(){
- qIndex++;
- if(qIndex>=questions.length){
-  document.getElementById("question").textContent="Ты прошла нашу маленькую викторину! ❤️";
-  document.getElementById("options").innerHTML="";
-  document.getElementById("quizResult").textContent="Спасибо за игру!";
-  document.getElementById("nextQuestion").style.display="none";
-  return;
- }
- const q=questions[qIndex];
- document.getElementById("question").textContent=q.q;
- document.getElementById("options").innerHTML="";
- q.a.forEach((a,i)=>{
+/* ИНТЕРАКТИВНЫЙ ВЕЧЕР */
+const storyText=document.getElementById("storyText");
+const storyChoices=document.getElementById("storyChoices");
+let storyEnd=false;
+function storyStep(n){
+ if(storyEnd)return;
+ storyEnd=true;
+ const texts=[
+  "Мы сидим в уютном кафе, за окном огни города, а у нас впереди целый вечер. О чём будем говорить?",
+  "Мы гуляем под звёздным небом. Вокруг тихо, а разговоры становятся особенно тёплыми. Что дальше?",
+  "Мы устроились поудобнее, выбрали фильм и приготовили что-нибудь вкусное. Как проведём вечер?"
+ ];
+ const choices=[
+  ["О наших мечтах 💫","О смешных моментах 😂","О будущем ❤️"],
+  ["Загадаем желание ⭐","Сделаем фото 📸","Продолжим гулять 🌙"],
+  ["Долго разговаривать 💗","Смеяться над фильмом 😂","Запомнить этот вечер ✨"]
+ ];
+ storyText.textContent=texts[n-1];
+ storyChoices.innerHTML="";
+ choices[n-1].forEach(c=>{
   const b=document.createElement("button");
-  b.textContent=a;
-  b.onclick=()=>answer(i);
-  document.getElementById("options").appendChild(b);
+  b.className="choice";b.textContent=c;
+  b.onclick=()=>{
+   storyText.textContent="А в конце я просто хочу сказать: мне не нужен идеальный вечер. Мне важно, чтобы в нём была ты. ❤️";
+   storyChoices.innerHTML='<button class="btn" onclick="resetStory()">Начать заново</button>';
+  };
+  storyChoices.appendChild(b);
  });
- document.getElementById("quizResult").textContent="";
- document.getElementById("nextQuestion").style.display="none";
+}
+function resetStory(){
+ storyEnd=false;
+ storyText.textContent="Представь: вечер, красивые огни вокруг, а мы наконец-то можем никуда не спешить. Где начнётся наш вечер?";
+ storyChoices.innerHTML='<button class="choice" onclick="storyStep(1)">В уютном кафе ☕</button><button class="choice" onclick="storyStep(2)">На прогулке под звёздами ✨</button><button class="choice" onclick="storyStep(3)">Дома за фильмом 🎬</button>';
 }
 
+/* 100 ПРИЧИН */
+const reasons=[
+"За твою улыбку","За твою доброту","За твою искренность","За твой смех","За твой характер",
+"За твою нежность","За твои мечты","За твои старания","За твою поддержку","За то, что ты особенная",
+"За наши разговоры","За наши воспоминания","За твою заботу","За твою честность","За твою энергию",
+"За то, как ты радуешься","За твою смелость","За твою целеустремлённость","За твои идеи","За твоё тепло",
+"За твой голос","За твоё чувство юмора","За твою внимательность","За твою душевность","За твои сообщения",
+"За то, что вдохновляешь","За то, что умеешь мечтать","За твою уникальность","За твою открытость","За твою поддержку",
+"За маленькие моменты","За большие планы","За наши шутки","За твои рассказы","За твою любознательность",
+"За твою силу","За твою мягкость","За твою решительность","За твою фантазию","За твою добрую душу",
+"За то, что ты рядом","За твоё доверие","За твою улыбку утром","За твоё хорошее настроение","За твою искреннюю радость",
+"За наши планы","За наши общие мечты","За твою заботу о близких","За твои старания каждый день","За твою веру в лучшее",
+"За то, что с тобой интересно","За то, что с тобой уютно","За твою неповторимость","За твою чуткость","За твои маленькие победы",
+"За твою настойчивость","За твою нежную душу","За твою честность с собой","За твои принципы","За твой внутренний свет",
+"За то, что ты умеешь радоваться","За твоё терпение","За твои сообщения","За твои вопросы","За твою поддержку моих идей",
+"За твои успехи","За твоё стремление к мечте","За то, что ты не сдаёшься","За твои добрые слова","За твоё внимание",
+"За наши фотографии","За наши прогулки","За наши разговоры","За смешные истории","За твои эмоции",
+"За твою непосредственность","За твою индивидуальность","За то, что ты умеешь удивлять","За твой оптимизм","За твоё большое сердце",
+"За твои планы на будущее","За то, как ты стараешься","За твою искреннюю улыбку","За твою заботу","За каждое воспоминание",
+"За каждый общий день","За каждый повод улыбнуться","За твою мечту","За твои надежды","За то, что ты учишься новому",
+"За твоё стремление расти","За твою душевную красоту","За то, что ты — это ты","За то, что ты важна мне",
+"За наше настоящее","За наше будущее","За нашу историю","За то, что ты есть"
+];
+const reasonsGrid=document.getElementById("reasonsGrid");
+reasons.forEach((r,i)=>{
+ const d=document.createElement("div");
+ d.className="reason";
+ const inner=document.createElement("div");
+ const num=document.createElement("span");
+ num.className="reason-number";
+ num.textContent="ПРИЧИНА №"+(i+1);
+ inner.appendChild(num);
+ inner.appendChild(document.createTextNode(r));
+ d.appendChild(inner);
+ reasonsGrid.appendChild(d);
+});
+
+/* НАШЕ СОЗВЕЗДИЕ */
 const starMessages=[
- "Ты заслуживаешь всего самого прекрасного ✨",
- "Пусть все твои мечты найдут дорогу к тебе.",
- "Я верю в тебя ❤️",
- "Пусть этот год будет наполнен добром.",
- "Не забывай, какая ты замечательная.",
- "Впереди много красивых моментов 🌙",
- "Пусть у тебя всё получится!"
+"Ты — один из самых светлых людей в моей жизни. ✨",
+"Пусть все твои мечты однажды станут реальностью.",
+"Я хочу видеть твою улыбку как можно чаще. ❤️",
+"Даже обычный день становится особенным благодаря тебе.",
+"Я верю в тебя и в твои возможности.",
+"Пусть впереди будет много счастливых моментов.",
+"Ты заслуживаешь самого доброго и прекрасного.",
+"Пусть наша история продолжается ещё очень долго. ♡"
 ];
-
-const field=document.getElementById("starField");
-for(let i=0;i<17;i++){
- const s=document.createElement("span");
- s.className="star";
- s.textContent="✦";
- s.style.left=(5+Math.random()*88)+"%";
- s.style.top=(8+Math.random()*80)+"%";
- s.style.animationDelay=(Math.random()*3)+"s";
- s.onclick=()=>{
-  document.getElementById("starMessage").textContent=
-  starMessages[Math.floor(Math.random()*starMessages.length)];
- };
- field.appendChild(s);
+function showStar(i){
+ document.getElementById("starMessage").textContent=starMessages[i];
 }
 
+/* ПОЖЕЛАНИЯ */
 const wishes=[
- "Пусть у тебя получится всё, к чему ты стремишься. 🎓",
- "Пусть рядом будут люди, которые искренне тебя поддерживают.",
- "Пусть каждый день приносит хотя бы одну причину улыбнуться.",
- "Пусть этот год подарит нам много красивых воспоминаний.",
- "Желаю тебе уверенности в себе и смелости мечтать.",
- "Пусть все важные двери перед тобой откроются.",
- "И помни: я верю в тебя. ❤️"
+"Я желаю тебе никогда не терять веру в себя. Ты способна на многое, даже если иногда сама в этом сомневаешься.",
+"Пусть у тебя получится поступить туда, куда ты мечтаешь. Пусть все твои старания обязательно принесут результат.",
+"Желаю тебе спокойствия в трудные дни, радости в обычные моменты и людей рядом, с которыми можно быть собой.",
+"Пусть в твоей жизни будет больше поводов гордиться собой. Я хочу, чтобы ты чаще замечала, сколько всего у тебя получается.",
+"Желаю нам вместе пройти через этот год, поддерживать друг друга и создавать воспоминания, которые захочется беречь.",
+"Пусть каждый новый день приближает тебя к мечтам. Не торопись, верь в себя и не забывай отдыхать.",
+"Я хочу, чтобы ты всегда чувствовала себя ценной, любимой и важной. Ты заслуживаешь искреннего отношения и большого счастья.",
+"Пусть этот год принесёт тебе новые возможности, приятные встречи и исполнение самых заветных желаний.",
+"Если однажды тебе станет трудно, помни: ты уже прошла большой путь и у тебя есть силы двигаться дальше.",
+"Я желаю тебе не просто счастливого года, а множества маленьких счастливых моментов, из которых складывается прекрасная жизнь."
 ];
-
-function drawWish(){
- document.getElementById("jarMessage").textContent=
- wishes[Math.floor(Math.random()*wishes.length)];
+let wishIndex=-1;
+function nextWish(){
+ wishIndex=(wishIndex+1)%wishes.length;
+ document.getElementById("wishDisplay").textContent=wishes[wishIndex];
 }
 
-function openSecret(){
- document.getElementById("secret").classList.toggle("open");
+/* ПЯТЬ ЛИЧНЫХ ПИСЕМ */
+const letters=[
+"Я ценю в тебе не что-то одно. Мне дороги твоя искренность, твои мечты, твой характер и даже наши самые обычные разговоры. Мне нравится узнавать тебя всё больше.",
+"Спасибо тебе за моменты, которые мы уже разделили. За улыбки, разговоры, внимание и воспоминания. Возможно, не каждый день бывает идеальным, но я ценю то хорошее, что есть между нами.",
+"Я мечтаю, чтобы у нас было много поводов радоваться вместе. Хочу увидеть, как мы достигаем своих целей, поддерживаем друг друга и вспоминаем, с чего начиналась наша история.",
+"Я обещаю стараться быть внимательным, уважать твои чувства, слушать тебя и поддерживать. Я понимаю, что красивые слова важны, но ещё важнее подтверждать их поступками.",
+"Тогжан, ты очень дорога мне. Я хочу, чтобы ты была счастлива, верила в себя и никогда не забывала, насколько ты ценна. Спасибо, что ты есть в моей жизни. ❤️"
+];
+function openLetter(i){
+ document.getElementById("letterMessage").textContent=letters[i];
 }
 
-for(let i=0;i<9;i++){
- const s=document.createElement("div");
- s.className="snow";
- s.textContent="❄";
- s.style.left=Math.random()*100+"vw";
- s.style.animationDuration=(14+Math.random()*16)+"s";
- s.style.animationDelay=(-Math.random()*20)+"s";
- s.style.fontSize=(9+Math.random()*9)+"px";
- document.body.appendChild(s);
+/* ФЕЙЕРВЕРК */
+const canvas=document.getElementById("fireworks");
+const ctx=canvas.getContext("2d");
+let particles=[];
+function resizeCanvas(){
+ canvas.width=innerWidth*devicePixelRatio;
+ canvas.height=innerHeight*devicePixelRatio;
+ ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
 }
+resizeCanvas();
+addEventListener("resize",resizeCanvas);
+function burst(x,y){
+ for(let i=0;i<65;i++){
+  const a=Math.random()*Math.PI*2;
+  const speed=1+Math.random()*4;
+  particles.push({
+   x,y,vx:Math.cos(a)*speed,vy:Math.sin(a)*speed,
+   life:70+Math.random()*30,
+   color:["#f5d99a","#e9a9c0","#fff0d1","#c88aa8"][Math.floor(Math.random()*4)]
+  });
+ }
+}
+function animateFireworks(){
+ ctx.clearRect(0,0,innerWidth,innerHeight);
+ particles=particles.filter(p=>p.life>0);
+ particles.forEach(p=>{
+  p.x+=p.vx;p.y+=p.vy;p.vy+=.025;p.life--;
+  ctx.globalAlpha=Math.min(1,p.life/35);
+  ctx.fillStyle=p.color;
+  ctx.beginPath();ctx.arc(p.x,p.y,2,0,Math.PI*2);ctx.fill();
+ });
+ ctx.globalAlpha=1;
+ requestAnimationFrame(animateFireworks);
+}
+animateFireworks();
+function celebrate(){
+ for(let i=0;i<7;i++){
+  setTimeout(()=>burst(
+   innerWidth*(.15+Math.random()*.7),
+   innerHeight*(.15+Math.random()*.5)
+  ),i*350);
+ }
+}
+
+/* ИДЕЯ 2 — ЗАЖЕЧЬ МИР */
+let worldIsRevealed = false;
+function revealWorld(){
+ const stage = document.getElementById("worldStage");
+ const quote = document.getElementById("worldQuote");
+ const description = document.getElementById("worldDescription");
+ const hint = document.getElementById("worldHint");
+ const symbol = document.getElementById("worldSymbol");
+ const button = document.getElementById("worldButton");
+
+ if(!worldIsRevealed){
+  worldIsRevealed = true;
+  stage.classList.add("lit");
+  symbol.textContent = "✦";
+  quote.textContent = "Когда в моём мире появилась ты, в нём стало больше света.";
+  description.textContent = "Появились новые поводы улыбаться, желание делиться маленькими новостями и мечтать о том, что ещё впереди. И я хочу беречь эти моменты.";
+  hint.textContent = "Пусть впереди загорается ещё много добрых огоньков.";
+  button.textContent = "Зажечь ещё раз ♡";
+ }else{
+  worldIsRevealed = false;
+  stage.classList.remove("lit");
+  symbol.textContent = "✧";
+  quote.textContent = "Иногда один человек делает мир немного светлее.";
+  description.textContent = "Для меня таким человеком стала ты, Тогжан. Не потому, что всё вокруг стало идеальным, а потому, что в обычных днях появилось больше тёплых моментов.";
+  hint.textContent = "Здесь пока горит только один маленький огонёк…";
+  button.textContent = "Зажечь мой мир ♡";
+ }
+}
+
+/* ИДЕЯ 3 — МИНИ-ФИЛЬМ О БУДУЩЕМ ДНЕ */
+const futureScenes = [
+ {icon:"🌅",title:"Обычное доброе утро",text:"Представь: начинается новый день. Никуда не нужно спешить, впереди много планов, а мы желаем друг другу удачи и напоминаем: «У нас всё получится»." ,note:"Иногда счастье начинается с простых вещей."},
+ {icon:"🎓",title:"Маленькая большая победа",text:"Приходит хорошая новость: мы постепенно приближаемся к своим целям. Ты радуешься тому, что получилось, а я искренне горжусь твоими стараниями и тем, как далеко ты прошла." ,note:"Пусть каждая из наших мечт найдёт свою дорогу."},
+ {icon:"☀️",title:"День, полный маленьких моментов",text:"Мы гуляем, смеёмся над какой-то ерундой, делаем фотографии и выбираем, куда пойти дальше. Ничего необычного — просто день, который почему-то хочется запомнить." ,note:"Самые ценные воспоминания часто рождаются неожиданно."},
+ {icon:"🌃",title:"Вечер без спешки",text:"Город постепенно зажигает огни. Мы делимся тем, что произошло за день, вспоминаем смешные моменты и говорим о новых планах. И понимаем, как важно поддерживать друг друга." ,note:"Пусть в наших днях всегда будет место теплу и поддержке."},
+ {icon:"✨",title:"Ещё одна страница нашей истории",text:"Перед сном мы улыбаемся и думаем о том, сколько всего ещё впереди. Это всего лишь мечта, но я очень хочу, чтобы у нас было много счастливых дней, которые мы однажды сможем назвать своими воспоминаниями." ,note:"Продолжение этой истории мы пишем маленькими шагами."}
+];
+let futureSceneIndex = 0;
+function renderFutureScene(){
+ const scene = futureScenes[futureSceneIndex];
+ const frame = document.getElementById("futureFrame");
+ frame.classList.remove("changing");
+ void frame.offsetWidth;
+ document.getElementById("futureIcon").textContent = scene.icon;
+ document.getElementById("futureTitle").textContent = scene.title;
+ document.getElementById("futureText").textContent = scene.text;
+ document.getElementById("futureNote").textContent = scene.note;
+ document.getElementById("futureCounter").textContent = `КАДР ${futureSceneIndex+1} ИЗ ${futureScenes.length}`;
+ document.querySelectorAll(".future-dot").forEach((dot,index)=>dot.classList.toggle("active",index===futureSceneIndex));
+ document.getElementById("futureNext").textContent = futureSceneIndex === futureScenes.length-1 ? "Посмотреть заново ↻" : "Следующий кадр →";
+ frame.classList.add("changing");
+}
+function nextFutureScene(){
+ futureSceneIndex = futureSceneIndex === futureScenes.length-1 ? 0 : futureSceneIndex+1;
+ renderFutureScene();
+}
+
+/* ФИНАЛЬНАЯ КИНОСЦЕНА */
+const finalScene = document.getElementById("finalScene");
+let volumeBeforeFinal = null;
+let finalPetalsCreated = false;
+
+function createFinalPetals() {
+    if (finalPetalsCreated) return;
+    finalPetalsCreated = true;
+    for (let i = 0; i < 18; i++) {
+        const petal = document.createElement("span");
+        petal.className = "final-petal";
+        petal.textContent = "✦";
+        petal.style.setProperty("--left", (Math.random() * 100) + "%");
+        petal.style.setProperty("--size", (10 + Math.random() * 12) + "px");
+        petal.style.setProperty("--duration", (9 + Math.random() * 9) + "s");
+        petal.style.setProperty("--delay", (Math.random() * 8) + "s");
+        petal.style.setProperty("--drift", ((Math.random() * 160) - 80) + "px");
+        finalScene.appendChild(petal);
+    }
+}
+
+function openFinalScene() {
+    createFinalPetals();
+    finalScene.classList.add("show");
+    finalScene.setAttribute("aria-hidden", "false");
+    document.body.classList.add("final-open");
+
+    if (!music.paused) {
+        volumeBeforeFinal = music.volume;
+        music.volume = Math.min(music.volume, 0.22);
+    }
+
+    celebrate();
+}
+
+function closeFinalScene() {
+    finalScene.classList.remove("show");
+    finalScene.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("final-open");
+
+    if (volumeBeforeFinal !== null && !music.paused) {
+        music.volume = volumeBeforeFinal;
+    }
+    volumeBeforeFinal = null;
+}
+
+document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && finalScene.classList.contains("show")) {
+        closeFinalScene();
+    }
+});
+
 </script>
 </body>
 </html>
+
+
+
